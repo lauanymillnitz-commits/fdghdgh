@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carta de Amor - Dia dos Namorados ❤️</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", "Georgia", "Times New Roman", serif;
+        background: linear-gradient(
+          135deg,
+          #ff6b8b 0%,
+          #c9184a 50%,
+          #800f2f 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Fundo com textura sutil de corações */
+      body::before {
+        content: "❤️";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        font-size: 60px;
+        color: rgba(255, 255, 255, 0.03);
+        pointer-events: none;
+        letter-spacing: 50px;
+        line-height: 100px;
+        white-space: pre;
+      }
+
+      /* Corações flutuantes */
+      .floating-heart {
+        position: fixed;
+        font-size: 18px;
+        pointer-events: none;
+        animation: floatUp 5s ease-in forwards;
+        z-index: 1;
+        opacity: 0.6;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Container principal */
+      .container {
+        max-width: 700px;
+        width: 100%;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* ========== ENVELOPE (fechado) ========== */
+      .envelope {
+        background: #ffb3c6;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        position: relative;
+        cursor: pointer;
+        transition: all 0.5s ease;
+        animation: fadeInUp 0.8s ease;
+      }
+
+      .envelope:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Tampa do envelope */
+      .envelope-flap {
+        background: linear-gradient(135deg, #ff8fab, #ff6b8b);
+        height: 200px;
+        border-radius: 15px 15px 0 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .envelope-flap::before {
+        content: "✉️";
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 3rem;
+        opacity: 0.5;
+      }
+
+      /* Corpo do envelope */
+      .envelope-body {
+        background: #ffb3c6;
+        padding: 40px;
+        text-align: center;
+        border-top: 2px solid #ff8fab;
+        border-radius: 0 0 15px 15px;
+      }
+
+      .envelope-body p {
+        color: #800f2f;
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        font-family: "Georgia", serif;
+      }
+
+      .seal {
+        width: 60px;
+        height: 60px;
+        background: #c9184a;
+        border-radius: 50%;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        animation: pulse 2s ease infinite;
+      }
+
+      .seal span {
+        font-size: 2rem;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .open-text {
+        color: #800f2f;
+        font-size: 0.9rem;
+        font-style: italic;
+        margin-top: 20px;
+        animation: blink 1.5s ease infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      /* ========== CARTA (aberta) ========== */
+      .letter {
+        display: none;
+        background: #fff5f7;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        animation: slideUp 0.6s ease;
+        position: relative;
+        border: 1px solid #ffb3c6;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(100px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Cabeçalho da carta */
+      .letter-header {
+        background: linear-gradient(135deg, #ffe4e9, #ffd6e0);
+        padding: 30px;
+        text-align: center;
+        border-bottom: 2px solid #ffb3c6;
+        border-radius: 20px 20px 0 0;
+      }
+
+      .letter-header h1 {
+        color: #c9184a;
+        font-size: 2rem;
+        font-family: "Georgia", cursive;
+        letter-spacing: 2px;
+      }
+
+      .letter-header .date {
+        color: #800f2f;
+        margin-top: 10px;
+        font-style: italic;
+      }
+
+      /* Conteúdo da carta */
+      .letter-content {
+        padding: 40px;
+        max-height: 550px;
+        overflow-y: auto;
+      }
+
+      /* Rolagem personalizada */
+      .letter-content::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .letter-content::-webkit-scrollbar-track {
+        background: #ffd6e0;
+        border-radius: 10px;
+      }
+
+      .letter-content::-webkit-scrollbar-thumb {
+        background: #c9184a;
+        border-radius: 10px;
+      }
+
+      /* Área da foto */
+      .photo-section {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .photo-frame {
+        width: 180px;
+        height: 180px;
+        margin: 0 auto;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid #ff8fab;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: linear-gradient(135deg, #ffd6e0, #ffb3c6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .photo-frame:hover {
+        transform: scale(1.02);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        border-color: #c9184a;
+      }
+
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .photo-placeholder {
+        font-size: 4rem;
+        text-align: center;
+      }
+
+      .photo-caption {
+        margin-top: 10px;
+        font-size: 0.8rem;
+        color: #c9184a;
+        cursor: pointer;
+        text-decoration: underline;
+      }
+
+      /* Mensagem de amor */
+      .message-section {
+        background: #fff0f3;
+        padding: 25px;
+        border-radius: 15px;
+        margin: 20px 0;
+        border-left: 5px solid #c9184a;
+        font-family: "Georgia", serif;
+        line-height: 1.8;
+        color: #4a1a2a;
+      }
+
+      .message-section p {
+        margin-bottom: 15px;
+      }
+
+      .signature {
+        text-align: right;
+        font-style: italic;
+        margin-top: 20px;
+        font-size: 1.1rem;
+        color: #c9184a;
+      }
+
+      /* Contador */
+      .counter-section {
+        background: linear-gradient(135deg, #ffe4e9, #ffd6e0);
+        border-radius: 15px;
+        padding: 20px;
+        margin: 20px 0;
+        text-align: center;
+        border: 1px solid #ffb3c6;
+      }
+
+      .counter-section h3 {
+        color: #c9184a;
+        margin-bottom: 15px;
+      }
+
+      .timer {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .timer-card {
+        background: white;
+        padding: 12px;
+        border-radius: 12px;
+        min-width: 70px;
+        text-align: center;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      }
+
+      .timer-card .number {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #c9184a;
+        display: block;
+      }
+
+      .timer-card .label {
+        font-size: 0.7rem;
+        color: #800f2f;
+      }
+
+      /* Botão Spotify */
+      .spotify-btn {
+        background: linear-gradient(135deg, #1db954, #1aa34a);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: block;
+        margin: 20px auto;
+        text-decoration: none;
+        text-align: center;
+        width: fit-content;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .spotify-btn:hover {
+        transform: scale(1.02);
+        background: linear-gradient(135deg, #1ed760, #1aa34a);
+      }
+
+      /* Botão surpresa */
+      .surprise-btn {
+        background: linear-gradient(135deg, #c9184a, #800f2f);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 1rem;
+        font-weight: bold;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: block;
+        margin: 20px auto;
+        width: fit-content;
+      }
+
+      .surprise-btn:hover {
+        transform: scale(1.02);
+        background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      }
+
+      /* Footer da carta */
+      .letter-footer {
+        background: #ffd6e0;
+        padding: 20px;
+        text-align: center;
+        border-radius: 0 0 20px 20px;
+        color: #800f2f;
+        font-size: 0.8rem;
+      }
+
+      /* Modal surpresa */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        background: #fff5f7;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 90%;
+        width: 350px;
+        position: relative;
+        animation: pop 0.4s ease;
+        border: 2px solid #ff8fab;
+      }
+
+      @keyframes pop {
+        from {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .modal-content .heart {
+        font-size: 60px;
+        animation: heartbeat 1s ease infinite;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 28px;
+        cursor: pointer;
+        color: #999;
+      }
+
+      .close-modal:hover {
+        color: #c9184a;
+      }
+
+      @media (max-width: 600px) {
+        .letter-header h1 {
+          font-size: 1.5rem;
+        }
+
+        .letter-content {
+          padding: 20px;
+        }
+
+        .timer-card {
+          min-width: 55px;
+          padding: 8px;
+        }
+
+        .timer-card .number {
+          font-size: 1.1rem;
+        }
+
+        .photo-frame {
+          width: 140px;
+          height: 140px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- ENVELOPE FECHADO -->
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="seal">
+            <span>💌</span>
+          </div>
+          <p>💝 Uma carta especial para você 💝</p>
+          <p style="font-size: 0.9rem">Clique para abrir...</p>
+          <div class="open-text">✨ Toque aqui ✨</div>
+        </div>
+      </div>
+
+      <!-- CARTA ABERTA (inicialmente escondida) -->
+      <div class="letter" id="letter">
+        <div class="letter-header">
+          <h1>❤️ Minha Carta de Amor ❤️</h1>
+          <div class="date" id="currentDate"></div>
+        </div>
+
+        <div class="letter-content">
+          <!-- Área da foto -->
+          <div class="photo-section">
+            <div class="photo-frame" id="photoFrame">
+              <img
+                id="mainPhoto"
+                src="./WhatsApp Image 2026-06-12 at 09.25.15.jpeg"
+                alt="Nossa foto"
+                style="display: block"
+              />
+              <div
+                class="photo-placeholder"
+                id="photoPlaceholder"
+                style="display: none"
+              >
+                📸
+              </div>
+            </div>
+            <div class="photo-caption" id="photoCaption">
+              💑 Clique na foto para trocar 💑
+            </div>
+          </div>
+
+          <!-- Mensagem de amor -->
+          <div class="message-section">
+            <p>Meu amor 💕</p>
+            <p>
+              Desde o dia em que você entrou na minha vida, tudo
+              ganhou mais cor, mais sentido, mais brilho. Não sei o que o futuro
+              nos reserva, mas sei de uma coisa com toda certeza: aconteça o que
+              acontecer, eu quero estar ao seu lado. Para rir das coisas bobas,
+              para dividir os sonhos, para enfrentar os desafios, para celebrar
+              as vitórias. Quero construir uma história linda com você. Te amo
+              hoje, amanhã e para todo o sempre.
+              <br />
+              Com todo amor que cabe no meu peito
+            </p>
+            <p></p>
+            <div class="signature">
+              <br />
+              sua para sempre ❤️
+            </div>
+          </div>
+
+          <!-- Contador de dias juntos -->
+          <div class="counter-section">
+            <h3>⏰ Juntos há ⏰</h3>
+            <div class="timer">
+              <div class="timer-card">
+                <span class="number" id="years">0</span>
+                <span class="label">Anos</span>
+              </div>
+              <div class="timer-card">
+                <span class="number" id="months">0</span>
+                <span class="label">Meses</span>
+              </div>
+              <div class="timer-card">
+                <span class="number" id="days">0</span>
+                <span class="label">Dias</span>
+              </div>
+              <div class="timer-card">
+                <span class="number" id="hours">0</span>
+                <span class="label">Horas</span>
+              </div>
+              <div class="timer-card">
+                <span class="number" id="minutes">0</span>
+                <span class="label">Minutos</span>
+              </div>
+              <div class="timer-card">
+                <span class="number" id="seconds">0</span>
+                <span class="label">Segundos</span>
+              </div>
+            </div>
+            <div style="margin-top: 15px">
+              📅 <strong id="totalDays">0</strong> dias de puro amor! 💕
+            </div>
+          </div>
+
+          <!-- Botão Spotify -->
+          <a
+            href="https://open.spotify.com/playlist/7zRnEVnJQ9hEFM1NlCsdXE?si=aRE1G5TiTUGxPnskJk62Sg&pi=STcIvfYLTC--4"
+            target="_blank"
+            class="spotify-btn"
+          >
+            🎧 Ouvir nossa playlist no Spotify 🎧
+          </a>
+
+          <!-- Botão surpresa -->
+          <button class="surprise-btn" id="surpriseBtn">
+            🎁 Clique para uma surpresa! 🎁
+          </button>
+        </div>
+
+        <div class="letter-footer">
+          <p>✨ Esta carta foi feita com amor para você ✨</p>
+          <p>💝 Guarde-a no coração 💝</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal surpresa -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <div class="heart">❤️</div>
+        <h2 style="color: #c9184a; margin: 20px 0">Surpresa! 🎉</h2>
+        <p style="color: #4a1a2a">
+          Você é a pessoa mais especial da minha vida!
+        </p>
+        <p style="color: #4a1a2a">Cada momento ao seu lado é mágico.</p>
+        <p style="color: #4a1a2a; margin-top: 15px">
+          <strong>💝 Te amo infinitamente! 💝</strong>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // 🔴 DATA DO NAMORO - ALTERE AQUI!
+      const startDate = new Date(2025, 3, 15); // Ano, Mês-1, Dia
+
+      // Abrir envelope
+      const envelope = document.getElementById("envelope");
+      const letter = document.getElementById("letter");
+
+      envelope.addEventListener("click", () => {
+        envelope.style.display = "none";
+        letter.style.display = "block";
+        // Criar corações de celebração
+        for (let i = 0; i < 30; i++) {
+          setTimeout(createHeart, i * 50);
+        }
+      });
+
+      // Data atual na carta
+      const today = new Date();
+      const options = { year: "numeric", month: "long", day: "numeric" };
+      document.getElementById("currentDate").innerHTML =
+        today.toLocaleDateString("pt-BR", options);
+
+      // Atualizar contador
+      function updateCounter() {
+        const now = new Date();
+        const diff = now - startDate;
+        const totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+        let years = now.getFullYear() - startDate.getFullYear();
+        let months = now.getMonth() - startDate.getMonth();
+        let days = now.getDate() - startDate.getDate();
+        if (days < 0) {
+          months--;
+          const lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+          days += lastMonth.getDate();
+        }
+        if (months < 0) {
+          years--;
+          months += 12;
+        }
+        document.getElementById("years").textContent = years >= 0 ? years : 0;
+        document.getElementById("months").textContent =
+          months >= 0 ? months : 0;
+        document.getElementById("days").textContent = days >= 0 ? days : 0;
+        document.getElementById("hours").textContent = now.getHours();
+        document.getElementById("minutes").textContent = now.getMinutes();
+        document.getElementById("seconds").textContent = now.getSeconds();
+        document.getElementById("totalDays").textContent =
+          totalDays >= 0 ? totalDays : 0;
+      }
+
+      // Trocar foto
+      function setupPhotoChange() {
+        const photoFrame = document.getElementById("photoFrame");
+        const mainPhoto = document.getElementById("mainPhoto");
+        const placeholder = document.getElementById("photoPlaceholder");
+        const caption = document.getElementById("photoCaption");
+
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = "image/*";
+        fileInput.style.display = "none";
+        document.body.appendChild(fileInput);
+
+        photoFrame.addEventListener("click", () => {
+          fileInput.click();
+        });
+
+        fileInput.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (event) {
+              mainPhoto.src = event.target.result;
+              mainPhoto.style.display = "block";
+              placeholder.style.display = "none";
+              caption.innerHTML = "❤️ Nossa linda foto! Clique para trocar ❤️";
+              for (let i = 0; i < 20; i++) setTimeout(createHeart, i * 50);
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+
+      // Corações flutuantes
+      function createHeart() {
+        const heart = document.createElement("div");
+        const hearts = ["❤️", "💖", "💗", "💓", "💕", "💝", "💘"];
+        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.classList.add("floating-heart");
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = Math.random() * 25 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+
+      // Modal surpresa
+      const modal = document.getElementById("modal");
+      const surpriseBtn = document.getElementById("surpriseBtn");
+      const closeModal = document.getElementById("closeModal");
+
+      if (surpriseBtn) {
+        surpriseBtn.onclick = () => {
+          modal.style.display = "flex";
+          for (let i = 0; i < 35; i++) setTimeout(createHeart, i * 50);
+        };
+      }
+
+      closeModal.onclick = () => (modal.style.display = "none");
+      window.onclick = (event) => {
+        if (event.target === modal) modal.style.display = "none";
+      };
+
+      // Iniciar
+      updateCounter();
+      setInterval(updateCounter, 1000);
+      setInterval(createHeart, 800);
+      setupPhotoChange();
+
+      console.log(
+        "%c💌 Carta de Amor aberta! 💌",
+        "color: #c9184a; font-size: 16px; font-weight: bold;"
+      );
+
+      // Verificar foto
+      const mainPhoto = document.getElementById("mainPhoto");
+      if (mainPhoto && mainPhoto.src && !mainPhoto.src.includes("undefined")) {
+        mainPhoto.style.display = "block";
+      }
+    </script>
+  </body>
+</html>
